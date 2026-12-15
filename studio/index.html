@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>零售经营分析 · 工作台</title>
+<link rel="stylesheet" href="/assets/studio.css"><link rel="stylesheet" href="/assets/profit.css">
+</head><body>
+<header class="top">
+ <a class="brand" href="/" aria-label="零售经营分析首页"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" fill="currentColor"><path d="M1 15h6v9H1zM10 9h6v15h-6zM19 2h6v22h-6z"/></svg><strong>零售经营分析</strong></a>
+ <div class="book"><label class="picker"><select id="book" aria-label="切换账本"><option value="business">五店经营</option><option value="demo">三店收退</option><option value="classic">跨周退款</option><option value="gap">批次漏传</option></select></label><span class="demoTag">合成数据</span></div>
+ <div class="tools"><button id="openReport" class="primary"><i data-icon="file"></i>生成周报</button></div>
+</header>
+<main>
+<aside class="side">
+ <div class="sidehead"><h2>分析助手</h2><button id="clear" class="iconbtn" title="新建分析" aria-label="新建分析"><i data-icon="add"></i></button></div>
+ <div class="convo" id="log" aria-live="polite"></div>
+ <div class="compose">
+  <div id="focusHint" hidden></div>
+  <div id="quick"></div>
+  <form id="ask"><textarea id="message" rows="2" maxlength="600" aria-label="输入分析任务" placeholder="查询门店数据，或继续追问…"></textarea>
+  <div class="inputbar"><button type="button" class="mode" id="mode"></button><button type="submit" class="send" id="send" title="发送" aria-label="发送分析请求"><i data-icon="up"></i></button></div></form>
+  <div id="privacy"></div>
+ </div>
+</aside>
+<section class="desk">
+ <div class="toolbar"><nav><button class="tab" data-tab="compare">经营概览</button><button class="tab pnlTab" data-tab="profit">盈利分析</button><button class="tab pnlTab" data-tab="scenario">假设试算</button><button class="tab" data-tab="bridge">口径核对</button><button class="tab" data-tab="report">分析报告</button></nav><button id="edit" class="secondary"><i data-icon="filter"></i>调整条件</button></div>
+ <div id="range"></div>
+ <section id="content" aria-live="polite"><p class="loading">正在读取本地账本…</p></section>
+ <footer>金额单位为人民币元 · 来源为本机合成账本 · 仅说明交易变化，不推断客流或促销原因</footer>
+</section>
+</main>
+<dialog id="filters"><form id="filterForm">
+ <div class="dhead"><h2>调整分析条件</h2><button class="iconbtn" type="button" data-close aria-label="关闭"><i data-icon="close"></i></button></div>
+ <div class="pad"><h4>分析门店</h4><div id="storeOptions"></div><div class="dategrid"><label>开始日期<input type="date" id="first" required></label><label>结束日期（含）<input type="date" id="last" required></label></div>
+ <label>退款观察截止日（含）<input type="date" id="asof" required></label><p class="hint" id="calHelp"></p>
+ <h4>统计口径</h4><div id="calcOptions"></div>
+ <div id="formError" role="alert"></div></div>
+ <div class="dfoot"><button class="quiet" id="default" type="button">恢复示例条件</button><button class="primary">应用并分析</button></div>
+</form></dialog>
+<dialog id="drawer"><div class="dhead"><h2 id="drawerTitle">交易明细</h2><button class="iconbtn" data-close aria-label="关闭"><i data-icon="close"></i></button></div><div id="drawerBody" class="pad"></div></dialog>
+<dialog id="options"><div class="dhead"><h2>理解问题的方式</h2><button class="iconbtn" data-close aria-label="关闭"><i data-icon="close"></i></button></div>
+ <div class="pad" id="modeOptions"></div></dialog>
+<div role="status" id="toast" hidden></div>
+<script src="/assets/views.js"></script><script src="/assets/page-help.js"></script><script src="/assets/answers.js"></script><script src="/assets/metric-focus.js"></script><script src="/assets/profit.js"></script><script src="/assets/studio.js"></script>
+</body></html>

@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.duckdb
+*.duckdb.wal
+sample-data/
+.env
+.env.*
+state/
+*.log
+.pytest_cache/
+.ruff_cache/
+.coverage
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

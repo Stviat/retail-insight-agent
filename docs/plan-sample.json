@@ -1,0 +1,114 @@
+[
+  {
+    "question": "帮我对比两家门店上周的净收款，看看哪家下降最多。",
+    "status": "ready",
+    "engine": "deepseek",
+    "scope": {
+      "dataset": "demo",
+      "stores": [
+        "S01",
+        "S02"
+      ],
+      "start": "2026-11-23",
+      "end": "2026-11-30",
+      "cutoff": "2026-12-07",
+      "metric": "cash_net",
+      "view": "compare"
+    },
+    "view": "compare",
+    "first": null,
+    "note_present": false,
+    "usage": {
+      "calls": 1,
+      "tokens": 895
+    },
+    "seconds": 0.75,
+    "passed": true,
+    "cents": {
+      "S01": 644850,
+      "S02": 1165500
+    }
+  },
+  {
+    "question": "先不看第二家了，只分析第一家，重点看退款。",
+    "status": "ready",
+    "engine": "deepseek",
+    "scope": {
+      "dataset": "demo",
+      "stores": [
+        "S01"
+      ],
+      "start": "2026-11-23",
+      "end": "2026-11-30",
+      "cutoff": "2026-12-07",
+      "metric": "cash_net",
+      "view": "refunds"
+    },
+    "view": "refunds",
+    "first": null,
+    "note_present": false,
+    "usage": {
+      "calls": 1,
+      "tokens": 894
+    },
+    "seconds": 1.421,
+    "passed": true,
+    "cents": {
+      "S01": 644850
+    }
+  },
+  {
+    "question": "生成周报，退款分析放前面，加上待核事项：复查少单原因。",
+    "status": "ready",
+    "engine": "deepseek",
+    "scope": {
+      "dataset": "demo",
+      "stores": [
+        "S01"
+      ],
+      "start": "2026-11-23",
+      "end": "2026-11-30",
+      "cutoff": "2026-12-07",
+      "metric": "cash_net",
+      "view": "report"
+    },
+    "view": "report",
+    "first": "refunds",
+    "note_present": true,
+    "usage": {
+      "calls": 1,
+      "tokens": 890
+    },
+    "seconds": 0.889,
+    "passed": true,
+    "cents": {
+      "S01": 644850
+    }
+  },
+  {
+    "question": "上周销售扣掉退款还剩多少？",
+    "status": "clarify",
+    "engine": "deepseek",
+    "scope": {
+      "dataset": "demo",
+      "stores": [
+        "S01"
+      ],
+      "start": "2026-11-23",
+      "end": "2026-11-30",
+      "cutoff": "2026-12-07",
+      "metric": "cash_net",
+      "view": "report"
+    },
+    "view": "report",
+    "first": null,
+    "note_present": false,
+    "usage": {
+      "calls": 1,
+      "tokens": 855
+    },
+    "seconds": 2.008,
+    "passed": true,
+    "cents": {}
+  }
+]
